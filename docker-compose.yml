@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: wanderlust
+      POSTGRES_USER: wanderlust
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your shell or .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wanderlust -d wanderlust"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://wanderlust:${POSTGRES_PASSWORD}@db:5432/wanderlust
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in your shell or .env}
+      CORS_ORIGINS: http://localhost:8080
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434/api/chat}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+      APP_ENV: ${APP_ENV:-development}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      AMADEUS_CLIENT_ID: ${AMADEUS_CLIENT_ID:-}
+      AMADEUS_CLIENT_SECRET: ${AMADEUS_CLIENT_SECRET:-}
+      UPLOAD_DIR: /app/private_uploads
+    volumes:
+      - uploads_data:/app/private_uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    extra_hosts:\n      - "host.docker.internal:host-gateway"\n    ports: ["8000:8000"]
+  web:
+    build:
+      context: .
+      args:
+        VITE_API_URL: http://localhost:8000/api
+    ports: ["8080:80"]
+    depends_on: [api]
+volumes:
+  postgres_data:
+  uploads_data:
