@@ -1,4 +1,6 @@
-# Wanderlust — AI Travel Planner
+# WanderLust — AI Travel Planner
+
+AI-powered personalized travel planning application.
 
 Wanderlust is a full-stack travel-planning MVP. It includes a React/TypeScript web app and a FastAPI backend with persistent accounts, trips, expenses, saved places, packing lists, group ideas/voting and private document uploads. It also includes provider adapters for AI itinerary/chat, Google Places, Amadeus test flight/hotel search, Open-Meteo weather and exchange rates.
 
@@ -28,7 +30,7 @@ alembic upgrade head
 python3 -m uvicorn app.main:app --reload --port 8000
 ```
 
-The backend loads `backend/.env`. API docs: <http://localhost:8000/docs>.
+The backend loads `backend/.env`. API docs: http://localhost:8000/docs.
 
 ### Terminal 2 — frontend
 
@@ -39,9 +41,9 @@ cp .env.example .env
 npm run dev
 ```
 
-Open <http://localhost:5173>.
+Open http://localhost:5173.
 
-For Windows PowerShell, activate the backend environment with `.venv\\Scripts\\Activate.ps1`. Use `python` if it is installed, otherwise `py -3`.
+For Windows PowerShell, activate the backend environment with `.venv\Scripts\Activate.ps1`. Use `python` if it is installed, otherwise `py -3`.
 
 ## First use
 
@@ -129,14 +131,13 @@ Then run:
 docker compose up --build
 ```
 
-Open <http://localhost:8080>; API docs are at <http://localhost:8000/docs>.
+Open http://localhost:8080; API docs are at http://localhost:8000/docs.
 
 This compose file is a local deployment baseline, not a hardened public production deployment. For production add HTTPS/reverse proxy, secure secrets management, rate limiting, account/email verification, password reset, database migrations/backups, monitoring, malware scanning, cloud object storage, privacy/terms/consent, data export/deletion and provider-specific compliance. Configure the frontend API URL for your actual public API hostname when building.
 
 ## Verification note
 
 The source files have been syntax-checked for Python. A full frontend production build and live API integration test still need to be run on the developer machine after `npm install` and `pip install -r requirements.txt`, because this build workspace had no package-registry network access. Do not assume the application has passed those runtime tests until `npm run build` and the documented smoke tests pass locally.
-
 
 See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the updated architecture, newly implemented trip/profile/route capabilities, security notes, known limitations and verification results. The route alternatives endpoint uses public OSRM demo infrastructure for development only; it is not a production SLA service.
 
