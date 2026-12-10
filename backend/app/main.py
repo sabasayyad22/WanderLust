@@ -17,8 +17,29 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker,
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 load_dotenv(BASE_DIR / '.env')
-DATABASE_URL = os.getenv('DATABASE_URL', f'sqlite:///{BASE_DIR / "wanderlust.db"}')
-SECRET_KEY = os.getenv('SECRET_KEY', 'dev-only-change-this-secret-before-deployment')
+DATABASE_URL = os.getenv(
+    'DATABASE_URL',
+    f'sqlite:///{BASE_DIR / "wanderlust.db"}'
+).strip()
+
+# Use the installed psycopg 3 driver for PostgreSQL connections.
+if DATABASE_URL.startswith('postgres://'):
+    DATABASE_URL = DATABASE_URL.replace(
+        'postgres://',
+        'postgresql+psycopg://',
+        1
+    )
+elif DATABASE_URL.startswith('postgresql://'):
+    DATABASE_URL = DATABASE_URL.replace(
+        'postgresql://',
+        'postgresql+psycopg://',
+        1
+    )
+
+SECRET_KEY = os.getenv(
+    'SECRET_KEY',
+    'dev-only-change-this-secret-before-deployment'
+)
 if os.getenv('APP_ENV','development').lower()=='production' and (len(SECRET_KEY)<32 or SECRET_KEY.startswith('dev-only') or SECRET_KEY.startswith('replace-with')):
     raise RuntimeError('Set a unique SECRET_KEY of at least 32 characters before production startup.')
 ALGORITHM = 'HS256'
