@@ -1,3 +1,5 @@
+https://wander-lust-two-mu.vercel.app/
+
 # WanderLust — AI Travel Planner
 
 AI-powered personalized travel planning application.
